@@ -1,7 +1,10 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.AI;
 
+
+[RequireComponent(typeof(NavMeshAgent))]
 public class EnemyDash : MonoBehaviour
 {
     enum EnemyState
@@ -10,9 +13,11 @@ public class EnemyDash : MonoBehaviour
         Follow,
         Dash,
     }
-    EnemyState state = EnemyState.Move;
 
+    Rigidbody rb;
+    NavMeshAgent navMeshAgent;
     public Transform Player;
+    public float distance;
 
     [Header("Movement variables-----------------------")]
 
@@ -28,44 +33,38 @@ public class EnemyDash : MonoBehaviour
     
     void Start()
     {
-        
+        rb = GetComponent<Rigidbody>();
+        navMeshAgent = GetComponent<NavMeshAgent>();
     }
 
     void Update()
     {
-        switch (state)
+        float distance = Vector3.Distance(Player.position, transform.position);
+        //Debug.Log(distance);
+
+        if (distance <= 4) // dash
         {
-            //case PlayerState.Idle: TickIdle(); break;
+            transform.LookAt(Player.transform);
+            Debug.Log("dash");
+            float dashSpeed = dashDistance / dashDuration;
+            
+            rb.AddForce((transform.forward * dashSpeed).normalized, ForceMode.Impulse);
 
-            case EnemyState.Move:
-                TickMove();
-                break;
-
-            case EnemyState.Follow:
-                TickFollow();
-                break;
-
-            case EnemyState.Dash:
-                TickDash();
-                break;
+            //dashTimer += Time.deltaTime;
         }
-    }
 
-    void TickMove()
-    {
+        else if (distance <= 10f) // walk toawrds player
+        {
+            transform.LookAt(Player.transform);
+            Debug.Log("walk");
+            navMeshAgent.isStopped = false; 
+            navMeshAgent.destination = Player.position;
+        }
 
-    }
-    void TickFollow()
-    {
-
-    }
-    void TickDash()
-    {
-
-    }
-
-    IEnumerator CheckPlayerDistance()
-    {
-        return null;
+        else // sit still
+        {
+            Debug.Log("sit still");
+            navMeshAgent.isStopped = true; 
+        }
     }
 }
