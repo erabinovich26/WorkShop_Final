@@ -6,7 +6,6 @@ public class PlayerMovement : MonoBehaviour
 {
     enum PlayerState 
     { 
-        //Idle,
         Move, 
         Dash, 
         Charge, 
@@ -122,14 +121,6 @@ public class PlayerMovement : MonoBehaviour
             case PlayerState.Release: break;
         }
     }
-
-
-    /*
-    void TickIdle()
-    {
-
-    }
-    */
 
     void TickMove()
     {

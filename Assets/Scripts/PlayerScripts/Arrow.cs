@@ -4,7 +4,8 @@ public class Arrow : MonoBehaviour
 {
     public float speed = 25f;
     public float radius = .2f;
-    public float damage; 
+    private float damage;
+    public float damageMultiplier = 3;
 
     Vector3 direction;
     float remainingDistance;
@@ -16,7 +17,7 @@ public class Arrow : MonoBehaviour
         direction = shotDirection;
         remainingDistance = distance;
         transform.forward = direction;
-        damage = distance * 2;
+        damage = distance * damageMultiplier;
     }
 
     void Update()
