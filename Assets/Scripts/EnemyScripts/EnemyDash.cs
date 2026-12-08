@@ -7,13 +7,6 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public class EnemyDash : MonoBehaviour
 {
-    enum EnemyState
-    {
-        Move,
-        Follow,
-        Dash,
-    }
-
     Rigidbody rb;
     NavMeshAgent navMeshAgent;
     public Transform Player;
@@ -25,10 +18,12 @@ public class EnemyDash : MonoBehaviour
 
     [Header("Dash variables---------------------------")]
 
-    public float dashDistance = 6;
-    public float dashDuration = .20f;
-    private float dashTimer;
+    public float dashDistance = 2;
+    public float dashDuration = .3f;
+    public float dashCooldown = 2f;
+    private float lastDashTime = -100f;
     private Vector3 dashDirection;
+    public bool isDashing = false;
 
     
     void Start()
@@ -39,32 +34,51 @@ public class EnemyDash : MonoBehaviour
 
     void Update()
     {
+        if (isDashing)
+        {
+            return;
+        }
+
         float distance = Vector3.Distance(Player.position, transform.position);
+        bool canDash = Time.time >= lastDashTime + dashCooldown;
         //Debug.Log(distance);
 
-        if (distance <= 4) // dash
+        if (distance <= 4 && canDash) // dash
         {
-            transform.LookAt(Player.transform);
-            Debug.Log("dash");
-            float dashSpeed = dashDistance / dashDuration;
-            
-            rb.AddForce((transform.forward * dashSpeed).normalized, ForceMode.Impulse);
-
-            //dashTimer += Time.deltaTime;
+            StartCoroutine(Dash());
         }
 
         else if (distance <= 10f) // walk toawrds player
         {
             transform.LookAt(Player.transform);
-            Debug.Log("walk");
             navMeshAgent.isStopped = false; 
             navMeshAgent.destination = Player.position;
         }
 
         else // sit still
         {
-            Debug.Log("sit still");
             navMeshAgent.isStopped = true; 
         }
+    }
+
+    IEnumerator Dash()
+    {
+        isDashing = true;
+        lastDashTime = Time.time;
+
+        transform.LookAt(Player.transform);
+        float dashSpeed = dashDistance / dashDuration;
+        navMeshAgent.enabled = false; 
+        rb.isKinematic = false;
+
+        rb.AddForce((transform.forward * dashSpeed), ForceMode.VelocityChange);
+
+        yield return new WaitForSeconds(dashDuration);
+
+        rb.linearVelocity = Vector3.zero;
+        rb.isKinematic = true;
+        navMeshAgent.enabled = true;
+        navMeshAgent.Warp(transform.position); 
+        isDashing = false;
     }
 }

@@ -4,6 +4,7 @@ public class Arrow : MonoBehaviour
 {
     public float speed = 25f;
     public float radius = .2f;
+    public float damage; 
 
     Vector3 direction;
     float remainingDistance;
@@ -15,6 +16,7 @@ public class Arrow : MonoBehaviour
         direction = shotDirection;
         remainingDistance = distance;
         transform.forward = direction;
+        damage = distance * 2;
     }
 
     void Update()
@@ -27,8 +29,17 @@ public class Arrow : MonoBehaviour
             {
                 BreakPot(hit.collider);
             }
+            else if (hit.collider.CompareTag("Enemy"))
+            {
+                EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
+                if (enemy != null)
+                {
+                    enemy.TakeDamage(damage);
+                    Destroy(gameObject);
+                }
+            }
 
-            transform.position += direction * hit.distance;
+                transform.position += direction * hit.distance;
             End(hit.collider);
             return;
         }
