@@ -1,5 +1,6 @@
 using UnityEditor.Build.Content;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class RoomManager : MonoBehaviour
 {
@@ -10,7 +11,7 @@ public class RoomManager : MonoBehaviour
     [Header("Wave variables")]
     public int enemiesLeft;
     public int waveAmount;
-    private int enemyAmount; 
+    public int enemyAmount;
 
     void Start()
     {
@@ -60,16 +61,50 @@ public class RoomManager : MonoBehaviour
     public void EnemyDied()
     {
         enemiesLeft--;
+
+        if(enemiesLeft > 0)
+        {
+            return;
+        }
+
+        else if (enemiesLeft <= 0 && waveAmount > 0)
+        {
+            SpawnWave();
+        }
+
+        else
+        {
+            Debug.Log("Room Complete");
+        }
     }
 
     public void SpawnEnemy1()
     {
+        Vector3 pos = RandomNavMeshPoint(transform.position, 15f);
+        Instantiate(enemy1, pos, Quaternion.identity);
         enemiesLeft++;
         Debug.Log("Enemy1");
     }
     public void SpawnEnemy2()
     {
-        enemiesLeft--;
+        Vector3 pos = RandomNavMeshPoint(transform.position, 15f);
+        Instantiate(enemy2, pos, Quaternion.identity);
+        enemiesLeft++;
         Debug.Log("Enemy2");
     }
+
+    Vector3 RandomNavMeshPoint(Vector3 center, float radius)
+    {
+        for (int i = 0; i < 20; i++)
+        {
+            Vector3 random = center + Random.insideUnitSphere * radius;
+
+            if (NavMesh.SamplePosition(random, out NavMeshHit hit, 1.5f, NavMesh.AllAreas))
+            {
+                return hit.position;
+            }
+        }
+        return center;
+    }
+    
 }

@@ -292,7 +292,7 @@ GameObject:
   - component: {fileID: 4826876251832618126}
   - component: {fileID: 7023717450409140699}
   m_Layer: 0
-  m_Name: enemy
+  m_Name: enemy 1
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

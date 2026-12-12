@@ -1,7 +1,8 @@
 using System.Collections;
+using UnityEditor.EditorTools;
 using UnityEngine;
-using UnityEngine.Playables;
 using UnityEngine.AI;
+using UnityEngine.Playables;
 
 
 [RequireComponent(typeof(NavMeshAgent))]
@@ -9,7 +10,7 @@ public class EnemyDash : MonoBehaviour
 {
     Rigidbody rb;
     NavMeshAgent navMeshAgent;
-    public Transform Player;
+    public Transform player;
     public float distance;
 
     [Header("Movement variables-----------------------")]
@@ -28,6 +29,7 @@ public class EnemyDash : MonoBehaviour
     
     void Start()
     {
+        player = GameObject.FindGameObjectWithTag("Player").transform;
         rb = GetComponent<Rigidbody>();
         navMeshAgent = GetComponent<NavMeshAgent>();
     }
@@ -39,7 +41,7 @@ public class EnemyDash : MonoBehaviour
             return;
         }
 
-        float distance = Vector3.Distance(Player.position, transform.position);
+        float distance = Vector3.Distance(player.position, transform.position);
         bool canDash = Time.time >= lastDashTime + dashCooldown;
         //Debug.Log(distance);
 
@@ -50,9 +52,9 @@ public class EnemyDash : MonoBehaviour
 
         else if (distance <= 10f) // walk toawrds player
         {
-            transform.LookAt(Player.transform);
+            transform.LookAt(player.transform);
             navMeshAgent.isStopped = false; 
-            navMeshAgent.destination = Player.position;
+            navMeshAgent.destination = player.position;
         }
 
         else // sit still
@@ -66,7 +68,7 @@ public class EnemyDash : MonoBehaviour
         isDashing = true;
         lastDashTime = Time.time;
 
-        transform.LookAt(Player.transform);
+        transform.LookAt(player.transform);
         float dashSpeed = dashDistance / dashDuration;
         navMeshAgent.enabled = false; 
         rb.isKinematic = false;
