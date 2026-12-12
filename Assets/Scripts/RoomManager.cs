@@ -38,13 +38,13 @@ public class RoomManager : MonoBehaviour
                 if (type == 1)
                 {
                     SpawnEnemy1();
-                    enemyAmount -= 1;
+                    budget -= 1;
                 }
 
                 else if (type == 2)
                 {
                     SpawnEnemy2();
-                    enemyAmount -= 2;
+                    budget -= 2;
                 }
             }
 
