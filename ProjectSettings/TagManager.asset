@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Pot
   - Enemy
+  - Door
   layers:
   - Default
   - TransparentFX
