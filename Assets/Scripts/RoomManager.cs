@@ -23,6 +23,9 @@ public class RoomManager : MonoBehaviour
 
     public void SpawnWave()
     {
+        var tri = UnityEngine.AI.NavMesh.CalculateTriangulation();
+        Debug.Log($"Verts: {tri.vertices.Length}, Indices: {tri.indices.Length}");
+
         if (enemiesLeft == 0 && waveAmount > 0)
         {
             int budget = enemyAmount; 
