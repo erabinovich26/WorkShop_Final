@@ -1,18 +1,24 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public float maxHealth = 500f;
+    public GameObject deathScreen;
+    public GameObject playerUI;
+
+    public TMP_Text healthValue;
     public Slider healthBar;
-    private float currentHealth;
+    public int currentHealth;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentHealth = maxHealth;
-        healthBar.maxValue = maxHealth;
-        healthBar.value = currentHealth;
+        currentHealth = PlayerStatsHolder.currentHealth;
+        healthBar.maxValue = PlayerStatsHolder.maxHealth;
+        healthBar.value = PlayerStatsHolder.currentHealth;
+        healthValue.text = (currentHealth + " / " + PlayerStatsHolder.maxHealth);
     }
     
 
@@ -24,10 +30,11 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    public void TakeDamage(float amount)
+    public void TakeDamage(int amount)
     {
         currentHealth = Mathf.Max(currentHealth - amount, 0);
         healthBar.value = currentHealth;
+        healthValue.text = (currentHealth + " / " + PlayerStatsHolder.maxHealth);
 
         if (currentHealth <= 0f)
         {
@@ -38,6 +45,24 @@ public class PlayerHealth : MonoBehaviour
     void Die()
     {
         Time.timeScale = 0;
+        playerUI.SetActive(false);
+        deathScreen.SetActive(true);
         Debug.Log("dead");
+    }
+
+    public void PlayAgain()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene("Room1");
+    }
+    public void TitleScreen()
+    {
+        Debug.Log("To tilte");
+        Time.timeScale = 1;
+        SceneManager.LoadScene("Room1");
+    }
+    public void Quit()
+    {
+        Application.Quit();
     }
 }

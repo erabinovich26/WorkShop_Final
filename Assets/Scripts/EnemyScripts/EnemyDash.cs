@@ -20,13 +20,14 @@ public class EnemyDash : MonoBehaviour
     [Header("Dash variables---------------------------")]
 
     public float dashDistance = 2;
-    public float dashDuration = .3f;
-    public float dashCooldown = 2f;
-    private float lastDashTime = -100f;
-    private Vector3 dashDirection;
+    public float dashDuration = .4f;
+    public float dashCooldown = 3.5f;
+    private float lastDashTime = 3f;
     public bool isDashing = false;
+    private float timeAlive;
 
-    
+
+
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
@@ -36,13 +37,14 @@ public class EnemyDash : MonoBehaviour
 
     void Update()
     {
+        timeAlive += Time.deltaTime; 
         if (isDashing)
         {
             return;
         }
 
         float distance = Vector3.Distance(player.position, transform.position);
-        bool canDash = Time.time >= lastDashTime + dashCooldown;
+        bool canDash = timeAlive >= lastDashTime + dashCooldown;
         //Debug.Log(distance);
 
         if (distance <= 4 && canDash) // dash

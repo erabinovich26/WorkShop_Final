@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7933456370018389391}
   m_Layer: 0
   m_Name: door
-  m_TagString: Untagged
+  m_TagString: Door
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -209,6 +209,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d4c467af7b1506440bca7255a9e41ec8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4633701203297155121}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d4c467af7b1506440bca7255a9e41ec8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7608080259405127130}
   m_SourcePrefab: {fileID: 100100000, guid: d4c467af7b1506440bca7255a9e41ec8, type: 3}
 --- !u!4 &1250646996397525581 stripped
 Transform:
@@ -240,6 +243,25 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
+--- !u!114 &7608080259405127130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878247875261976823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2e2065137c27a140b26221844cd98e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomExit
+  scenes:
+  - Room1
+  - Room2
+  nextRoom: 
+  rewardScreen: {fileID: 0}
+  pathScreen: {fileID: 0}
+  playerUI: {fileID: 0}
 --- !u!1001 &1670286817760062748
 PrefabInstance:
   m_ObjectHideFlags: 0

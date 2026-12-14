@@ -443,9 +443,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 548318d11dc9dec41aea170456d156a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDash
-  Player: {fileID: 0}
+  player: {fileID: 0}
   distance: 0
-  walkSpeed: 3.25
+  walkSpeed: 3
   dashDistance: 8
   dashDuration: 0.35
   dashCooldown: 3

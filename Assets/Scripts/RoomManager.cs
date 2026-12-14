@@ -1,9 +1,10 @@
-using UnityEditor.Build.Content;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class RoomManager : MonoBehaviour
 {
+    public RoomExit door;
+
     [Header("Enemies")]
     public GameObject enemy1;
     public GameObject enemy2;
@@ -24,7 +25,7 @@ public class RoomManager : MonoBehaviour
     public void SpawnWave()
     {
         var tri = UnityEngine.AI.NavMesh.CalculateTriangulation();
-        Debug.Log($"Verts: {tri.vertices.Length}, Indices: {tri.indices.Length}");
+        //Debug.Log($"Verts: {tri.vertices.Length}, Indices: {tri.indices.Length}");
 
         if (enemiesLeft == 0 && waveAmount > 0)
         {
@@ -77,7 +78,7 @@ public class RoomManager : MonoBehaviour
 
         else
         {
-            Debug.Log("Room Complete");
+            RoomComplete();
         }
     }
 
@@ -109,5 +110,9 @@ public class RoomManager : MonoBehaviour
         }
         return center;
     }
-    
+
+    void RoomComplete()
+    {
+        door.RoomExitFunction();
+    }
 }
