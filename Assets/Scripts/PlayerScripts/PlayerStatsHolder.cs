@@ -6,8 +6,9 @@ public static class PlayerStatsHolder
     public static int maxHealth = 300;
     public static int currentHealth = 300;
     public static int roomsCleared;
-    public static int maxDashes;
+    public static int maxDashes = 1;
+    public static float damageMulti;
 
     // reward stats
-    public static int nextReward;
+    public static int nextReward; // =0
 }

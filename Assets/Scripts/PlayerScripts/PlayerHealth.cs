@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
+    public RoomExit roomExit;
     public GameObject deathScreen;
     public GameObject playerUI;
 
@@ -52,11 +53,13 @@ public class PlayerHealth : MonoBehaviour
 
     public void PlayAgain()
     {
+        roomExit.ResetPlayerStats();
         Time.timeScale = 1;
         SceneManager.LoadScene("Room1");
     }
     public void TitleScreen()
     {
+        roomExit.ResetPlayerStats();
         Debug.Log("To tilte");
         Time.timeScale = 1;
         SceneManager.LoadScene("Room1");

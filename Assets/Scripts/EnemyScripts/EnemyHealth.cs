@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class EnemyHealth : MonoBehaviour
 {
-    public float maxHealth = 100f;
+    public float maxHealth;
     public Slider healthSlider;
     private float currentHealth;
 
@@ -21,7 +21,7 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
-        currentHealth = Mathf.Max(currentHealth - amount, 0);
+        currentHealth = Mathf.Max(currentHealth - amount, 0); 
         healthSlider.value = currentHealth;
 
         if(currentHealth <= 0f)

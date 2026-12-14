@@ -5,7 +5,7 @@ public class Arrow : MonoBehaviour
     public float speed = 25f;
     public float radius = .2f;
     private float damage;
-    public float damageMultiplier = 3;
+    public float damageMultiplier = PlayerStatsHolder.damageMulti;
 
     Vector3 direction;
     float remainingDistance;

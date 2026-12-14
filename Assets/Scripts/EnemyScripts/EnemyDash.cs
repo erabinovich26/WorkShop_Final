@@ -23,6 +23,7 @@ public class EnemyDash : MonoBehaviour
     public float dashDuration = .4f;
     public float dashCooldown = 3.5f;
     private float lastDashTime = 3f;
+    public float followRadius;
     public bool isDashing = false;
     private float timeAlive;
 
@@ -33,11 +34,17 @@ public class EnemyDash : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player").transform;
         rb = GetComponent<Rigidbody>();
         navMeshAgent = GetComponent<NavMeshAgent>();
+        followRadius = 15f;
     }
 
     void Update()
     {
         timeAlive += Time.deltaTime; 
+
+        if (timeAlive >= 15)
+        {
+            followRadius = 25f;
+        }
         if (isDashing)
         {
             return;
@@ -52,7 +59,7 @@ public class EnemyDash : MonoBehaviour
             StartCoroutine(Dash());
         }
 
-        else if (distance <= 10f) // walk toawrds player
+        else if (distance <= followRadius) // walk toawrds player
         {
             transform.LookAt(player.transform);
             navMeshAgent.isStopped = false; 

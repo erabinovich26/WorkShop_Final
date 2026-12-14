@@ -113,6 +113,8 @@ public class RoomManager : MonoBehaviour
 
     void RoomComplete()
     {
-        door.RoomExitFunction();
+        Debug.Log("room cleared");
+        door.RoomEffectsEnabled();
+        door.hasClearedRoom = true;
     }
 }

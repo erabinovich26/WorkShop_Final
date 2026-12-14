@@ -27,6 +27,9 @@ public class PlayerMovement : MonoBehaviour
     public float dashCooldown = .5f;
     private float lastDashTime = -100f;
     private float dashTimer;
+    public int dashesUsed;
+    public int maxDashes;
+    public float comboWindow = .3f;
     private Vector3 dashDirection;
 
     [Header("Bow variables----------------------------")]
@@ -44,6 +47,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        maxDashes = PlayerStatsHolder.maxDashes;
     }
 
     // Update is called once per frame
@@ -51,13 +55,11 @@ public class PlayerMovement : MonoBehaviour
     {
         switch (state) 
         {
-            //case PlayerState.Idle: TickIdle(); break;
-
-            case PlayerState.Move: 
+            case PlayerState.Move:
                 TickMove(); 
                 break;
 
-            case PlayerState.Dash: 
+            case PlayerState.Dash:               
                 TickDash(); 
                 break;
 
@@ -74,7 +76,15 @@ public class PlayerMovement : MonoBehaviour
 
     void SetState(PlayerState newState)
     {
-        if (state == newState) return;
+        if (newState == PlayerState.Dash)
+        {
+            //Debug.Log("dashing");
+        }
+
+        else if (state == newState)
+        {
+            return;
+        }
 
         ExitState(state);
 
@@ -88,10 +98,10 @@ public class PlayerMovement : MonoBehaviour
         switch (newState)
         {
             //case PlayerState.Idle: break;
-            case PlayerState.Move: break;
-            case PlayerState.Dash: 
-                dashDirection = transform.forward;
-                dashTimer = 0;  
+            case PlayerState.Move:
+                break;
+            case PlayerState.Dash:
+                StartDash();
                 break;
             case PlayerState.Charge: 
                 chargeTime = 0;
@@ -124,6 +134,7 @@ public class PlayerMovement : MonoBehaviour
 
     void TickMove()
     {
+        maxDashes = PlayerStatsHolder.maxDashes;
         Vector2 input = Vector2.zero;
 
         if (Keyboard.current.wKey.isPressed) input.y += 1;
@@ -136,9 +147,20 @@ public class PlayerMovement : MonoBehaviour
 
         if (direction != Vector3.zero) transform.forward = direction;
 
-        if(Keyboard.current.spaceKey.wasPressedThisFrame && Time.time >= lastDashTime + dashCooldown) 
-        { 
-            SetState(PlayerState.Dash); 
+        if(Keyboard.current.spaceKey.wasPressedThisFrame) 
+        {
+            bool inComboWindow = dashesUsed > 0 && dashesUsed < maxDashes && Time.time <= lastDashTime + comboWindow;
+            bool cooldownReady = Time.time >= lastDashTime + dashCooldown;
+
+            if (inComboWindow)
+            {
+                SetState(PlayerState.Dash);
+            }
+            else if(cooldownReady)
+            {
+                dashesUsed = 0;
+                SetState(PlayerState.Dash);
+            }
         }
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -153,6 +175,15 @@ public class PlayerMovement : MonoBehaviour
         controller.Move(dashDirection * dashSpeed * Time.deltaTime);
 
         dashTimer += Time.deltaTime;
+
+        maxDashes = PlayerStatsHolder.maxDashes;
+
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && dashesUsed < maxDashes) // starts the second dahs while not going through the set state route 
+        {
+            //Debug.Log("second Dash");
+            StartDash();
+            return;
+        }
 
         if (dashTimer > dashDuration) 
         { 
@@ -179,7 +210,6 @@ public class PlayerMovement : MonoBehaviour
             if (aimDirection != Vector3.zero)
             {
                 transform.forward = aimDirection.normalized;
-                
             }
 
         }
@@ -193,5 +223,13 @@ public class PlayerMovement : MonoBehaviour
     void TickRelease()
     {
         SetState(PlayerState.Move);
+    }
+
+    void StartDash()
+    {
+        dashesUsed++;
+        dashDirection = transform.forward;
+        dashTimer = 0;
+        //Debug.Log($"StartDash: {dashesUsed}/{maxDashes}");
     }
 }
