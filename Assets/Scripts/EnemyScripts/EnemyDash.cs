@@ -1,8 +1,6 @@
 using System.Collections;
-using UnityEditor.EditorTools;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Playables;
 
 
 [RequireComponent(typeof(NavMeshAgent))]
