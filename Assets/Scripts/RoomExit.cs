@@ -4,10 +4,8 @@ using UnityEngine.SceneManagement;
 public class RoomExit : MonoBehaviour
 {
     public string[] scenes;
-    public string[] easyRewards;
     private int easyRew;
     private int hardRew;
-    public string[] hardRewards;
     public string nextRoom;
     public bool hasClearedRoom = false;
 
@@ -65,7 +63,7 @@ public class RoomExit : MonoBehaviour
     {
         Time.timeScale = 0;
         ActivateRewardScreen();
-        rewardText[PlayerStatsHolder.nextReward].SetActive(true);
+        rewardText[PlayerStatsHolder.nextReward].SetActive(true); // 6 when 
         //UpdatePlayerStats(PlayerStatsHolder.nextReward); // probably not nessesary because this is called down below as well. 
     }
 
@@ -123,6 +121,7 @@ public class RoomExit : MonoBehaviour
         if (reward == 0) //0 Max health +50
         {
             PlayerStatsHolder.maxHealth += 50;
+            PlayerStatsHolder.currentHealth += 50;
         }
         else if (reward == 1) // 1 50% lost health healed
         {
@@ -131,41 +130,26 @@ public class RoomExit : MonoBehaviour
 
             PlayerStatsHolder.currentHealth += halfDifference;
         }
-        else if (reward == 2) // 2 25% lost health healed, and max health +25
-        {
-
-            int difference = PlayerStatsHolder.maxHealth - PlayerStatsHolder.currentHealth;
-            int quarterDifference = difference / 4;
-
-            PlayerStatsHolder.maxHealth += 25;
-            PlayerStatsHolder.currentHealth += quarterDifference;
-        }
-        else if (reward == 3) // 3 25% more damage
+        else if (reward == 2) // 3 25% more damage
         {
             PlayerStatsHolder.damageMulti *= 1.25f;
+            Debug.Log("damage multi is " + PlayerStatsHolder.damageMulti);
         }
-        else if (reward == 4) // 4 Max health +100
+        else if (reward == 3) // 4 Max health +100
         {
             PlayerStatsHolder.maxHealth += 100;
+            PlayerStatsHolder.currentHealth += 100;
         }
-        else if (reward == 5) // 5 100% lost health healed
+        else if (reward == 4) // 5 100% lost health healed
         {
             PlayerStatsHolder.currentHealth = PlayerStatsHolder.maxHealth; 
         }
-        else if (reward == 6) // 6 50% lost health healed, and max health +50
-        {
-
-            int difference = PlayerStatsHolder.maxHealth - PlayerStatsHolder.currentHealth;
-            int halfDifference = difference / 2;
-
-            PlayerStatsHolder.maxHealth += 50;
-            PlayerStatsHolder.currentHealth += halfDifference;
-        }
-        else if (reward == 7) // 7 50% more damage
+        else if (reward == 5) // 7 50% more damage
         {
             PlayerStatsHolder.damageMulti *= 1.5f;
+            Debug.Log("damage multi is " + PlayerStatsHolder.damageMulti);
         }
-        else if (reward == 8) // 8 +1 dash
+        else if (reward == 6) // 8 +1 dash
         {
             PlayerStatsHolder.maxDashes += 1;
         }

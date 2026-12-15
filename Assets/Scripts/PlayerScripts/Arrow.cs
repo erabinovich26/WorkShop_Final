@@ -4,7 +4,7 @@ public class Arrow : MonoBehaviour
 {
     public float speed = 25f;
     public float radius = .2f;
-    private float damage;
+    public float damage;
     public float damageMultiplier = PlayerStatsHolder.damageMulti;
 
     Vector3 direction;
@@ -17,7 +17,7 @@ public class Arrow : MonoBehaviour
         direction = shotDirection;
         remainingDistance = distance;
         transform.forward = direction;
-        damage = distance * damageMultiplier;
+        damage = (PlayerStatsHolder.baseDamage + (distance / 2)) * PlayerStatsHolder.damageMulti;
     }
 
     void Update()
@@ -36,6 +36,8 @@ public class Arrow : MonoBehaviour
                 if (enemy != null)
                 {
                     enemy.TakeDamage(damage);
+                    Debug.Log("multiplier is " + PlayerStatsHolder.damageMulti);
+                    Debug.Log("base damage is " + PlayerStatsHolder.baseDamage);
                     Destroy(gameObject);
                 }
             }

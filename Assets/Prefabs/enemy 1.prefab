@@ -445,10 +445,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDash
   player: {fileID: 0}
   distance: 0
-  walkSpeed: 3
+  walkSpeed: 2.75
   dashDistance: 8
   dashDuration: 0.35
   dashCooldown: 3
+  followRadius: 0
   isDashing: 0
 --- !u!54 &7023717450409140699
 Rigidbody:

@@ -7,7 +7,8 @@ public static class PlayerStatsHolder
     public static int currentHealth = 300;
     public static int roomsCleared;
     public static int maxDashes = 1;
-    public static float damageMulti;
+    public static float damageMulti = 1;
+    public static float baseDamage = 22;
 
     // reward stats
     public static int nextReward; // =0

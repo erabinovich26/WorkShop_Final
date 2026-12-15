@@ -13,12 +13,13 @@ public class RoomManager : MonoBehaviour
     public int enemiesLeft;
     public int waveAmount;
     public int enemyAmount;
+    public float spawnRadius;
 
     void Start()
     {
         enemiesLeft = 0;
-        enemyAmount = PlayerStatsHolder.roomsCleared + Random.Range(1,4);
-        waveAmount = PlayerStatsHolder.roomsCleared + 1; // basically the number of waves
+        enemyAmount = PlayerStatsHolder.roomsCleared + Random.Range(1,2);
+        waveAmount = Mathf.Min(PlayerStatsHolder.roomsCleared + 1, 3); // basically the number of waves. max of 3
         SpawnWave();
     }
 
@@ -84,14 +85,14 @@ public class RoomManager : MonoBehaviour
 
     public void SpawnEnemy1()
     {
-        Vector3 pos = RandomNavMeshPoint(transform.position, 15f);
+        Vector3 pos = RandomNavMeshPoint(transform.position, spawnRadius);
         Instantiate(enemy1, pos, Quaternion.identity);
         enemiesLeft++;
         Debug.Log("Enemy1");
     }
     public void SpawnEnemy2()
     {
-        Vector3 pos = RandomNavMeshPoint(transform.position, 15f);
+        Vector3 pos = RandomNavMeshPoint(transform.position, spawnRadius);
         Instantiate(enemy2, pos, Quaternion.identity);
         enemiesLeft++;
         Debug.Log("Enemy2");
