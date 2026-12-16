@@ -405,8 +405,8 @@ GameObject:
   - component: {fileID: 2037724442570548536}
   - component: {fileID: 5629288865761418743}
   - component: {fileID: 5384405205304625611}
-  - component: {fileID: 1214328508926915665}
   - component: {fileID: 6272968918353361093}
+  - component: {fileID: 6685528866439408589}
   m_Layer: 0
   m_Name: enemy 2
   m_TagString: Enemy
@@ -547,25 +547,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 100
   healthSlider: {fileID: 4378473303766813185}
---- !u!114 &1214328508926915665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8366674758162084619}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 548318d11dc9dec41aea170456d156a3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyDash
-  player: {fileID: 0}
-  distance: 0
-  walkSpeed: 2.75
-  dashDistance: 8
-  dashDuration: 0.35
-  dashCooldown: 3
-  isDashing: 0
 --- !u!54 &6272968918353361093
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -593,6 +574,29 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 84
   m_CollisionDetection: 0
+--- !u!114 &6685528866439408589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8366674758162084619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6a30c8091753d94d80edb92a38db3a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyShoot
+  projectilePrefab: {fileID: 7777671929597230912, guid: 62b3ea1dac5936c48a183fe4899f660d, type: 3}
+  player: {fileID: 0}
+  distance: 0
+  spawnMoveDelay: 1.5
+  walkSpeed: 4
+  shootDuration: 3
+  shootCooldown: 3.5
+  followRadius: 0
+  isShooting: 0
+  repathInterval: 0.25
+  fleeDistance: 8
 --- !u!1 &8467378681289580572
 GameObject:
   m_ObjectHideFlags: 0

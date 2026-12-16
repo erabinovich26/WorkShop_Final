@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class RoomExit : MonoBehaviour
 {
@@ -29,6 +30,12 @@ public class RoomExit : MonoBehaviour
 
     public GameObject[] hardRewardText;
 
+    [Header("Player stats text-----------------------------------")]
+
+    public TMP_Text healthText;
+    public TMP_Text damageMultiText;
+    public TMP_Text dashText;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -39,11 +46,6 @@ public class RoomExit : MonoBehaviour
         doorParticles.Clear();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player") && hasClearedRoom)
@@ -62,22 +64,23 @@ public class RoomExit : MonoBehaviour
     public void RoomExitFunction()
     {
         Time.timeScale = 0;
-        ActivateRewardScreen();
-        rewardText[PlayerStatsHolder.nextReward].SetActive(true); // 6 when 
+        ActivatePathScreen();
         //UpdatePlayerStats(PlayerStatsHolder.nextReward); // probably not nessesary because this is called down below as well. 
     }
 
+    /*
     void ActivateRewardScreen()
     {
         playerUI.SetActive(false);
         rewardScreen.SetActive(true);
     }
+    */
 
     public void ResetPlayerStats()
     {
         PlayerStatsHolder.maxHealth = 300;
         PlayerStatsHolder.currentHealth = 300;
-        PlayerStatsHolder.roomsCleared = 0;
+        PlayerStatsHolder.roomDiffuculty = 0;
         PlayerStatsHolder.maxDashes = 1;
         PlayerStatsHolder.damageMulti = 1;
         PlayerStatsHolder.nextReward = 0;
@@ -86,8 +89,16 @@ public class RoomExit : MonoBehaviour
 
     public void ActivatePathScreen()   //button on the reward screen
     {
-        rewardScreen.SetActive(false);
+        UpdatePlayerStats(PlayerStatsHolder.nextReward);
+
+        playerUI.SetActive(false);
         pathScreen.SetActive(true);
+
+        rewardText[PlayerStatsHolder.nextReward].SetActive(true); //shows what reward you got.
+
+        healthText.text = "Health: " + PlayerStatsHolder.currentHealth + " / " + PlayerStatsHolder.maxHealth;
+        damageMultiText.text = "Damage multiplier: " + PlayerStatsHolder.damageMulti;
+        dashText.text = "Number of dashes: " + PlayerStatsHolder.maxDashes;
 
         easyRew = Random.Range(0, easyRewardText.Length);
         easyRewardText[easyRew].SetActive(true);
@@ -99,17 +110,19 @@ public class RoomExit : MonoBehaviour
 
     public void EasyPath()  //button to go to the easy room
     {
-        UpdatePlayerStats(PlayerStatsHolder.nextReward);  // add the rewad of that room to the players stats 
+        //UpdatePlayerStats(PlayerStatsHolder.nextReward);  // add the rewad of that room to the players stats 
         PlayerStatsHolder.nextReward = easyRew;
+        PlayerStatsHolder.roomsClearedReal += 1;
         Time.timeScale = 1;
         SceneManager.LoadScene(nextRoom);
     }
 
     public void HardPath()  // button to go to the hard room
     {
-        UpdatePlayerStats(PlayerStatsHolder.nextReward);  // add the rewad of that room to the players stats 
+        //UpdatePlayerStats(PlayerStatsHolder.nextReward);  // add the rewad of that room to the players stats 
         PlayerStatsHolder.nextReward = hardRew + easyRewardText.Length;
-        PlayerStatsHolder.roomsCleared += 1;
+        PlayerStatsHolder.roomDiffuculty += 1;
+        PlayerStatsHolder.roomsClearedReal += 1;
         Time.timeScale = 1;
         SceneManager.LoadScene(nextRoom);
     }
@@ -132,7 +145,7 @@ public class RoomExit : MonoBehaviour
         }
         else if (reward == 2) // 3 25% more damage
         {
-            PlayerStatsHolder.damageMulti *= 1.25f;
+            PlayerStatsHolder.damageMulti += .25f;
             Debug.Log("damage multi is " + PlayerStatsHolder.damageMulti);
         }
         else if (reward == 3) // 4 Max health +100
@@ -146,7 +159,7 @@ public class RoomExit : MonoBehaviour
         }
         else if (reward == 5) // 7 50% more damage
         {
-            PlayerStatsHolder.damageMulti *= 1.5f;
+            PlayerStatsHolder.damageMulti += .5f;
             Debug.Log("damage multi is " + PlayerStatsHolder.damageMulti);
         }
         else if (reward == 6) // 8 +1 dash

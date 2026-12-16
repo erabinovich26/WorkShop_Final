@@ -36,8 +36,8 @@ public class Arrow : MonoBehaviour
                 if (enemy != null)
                 {
                     enemy.TakeDamage(damage);
-                    Debug.Log("multiplier is " + PlayerStatsHolder.damageMulti);
-                    Debug.Log("base damage is " + PlayerStatsHolder.baseDamage);
+                    //Debug.Log("multiplier is " + PlayerStatsHolder.damageMulti);
+                    //Debug.Log("base damage is " + PlayerStatsHolder.baseDamage);
                     Destroy(gameObject);
                 }
             }

@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
+    public GameObject projectileParticles;
     public RoomExit roomExit;
     public GameObject deathScreen;
     public GameObject playerUI;
@@ -28,6 +29,13 @@ public class PlayerHealth : MonoBehaviour
         if (other.CompareTag("Enemy"))
         {
             TakeDamage(25);
+        }
+
+        else if (other.CompareTag("Projectile"))
+        {
+            TakeDamage(25);
+            Instantiate(projectileParticles, other.transform.position, Quaternion.identity);
+            Destroy(other.gameObject);
         }
     }
 
@@ -67,5 +75,10 @@ public class PlayerHealth : MonoBehaviour
     public void Quit()
     {
         Application.Quit();
+    }
+
+    public void Resume()
+    {
+        Time.timeScale = 1;
     }
 }

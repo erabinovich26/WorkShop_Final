@@ -445,6 +445,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDash
   player: {fileID: 0}
   distance: 0
+  spawnMoveDelay: 1.5
   walkSpeed: 2.75
   dashDistance: 8
   dashDuration: 0.35

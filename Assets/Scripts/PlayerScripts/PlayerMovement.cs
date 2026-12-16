@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
@@ -37,9 +38,12 @@ public class PlayerMovement : MonoBehaviour
     public float maxChargeTime = 1.5f;
     private float chargeTime;
     private float chargeLevel; 
-    public float shotRange = 10; 
+    public float shotRange = 0; 
     public bool isBombLoaded = false;
     public GameObject arrowPrefab;
+
+    public GameObject bowSliderCanvas;
+    public Slider bowSlider;
 
    
 
@@ -48,6 +52,7 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         maxDashes = PlayerStatsHolder.maxDashes;
+        bowSlider.value = 0;
     }
 
     // Update is called once per frame
@@ -104,6 +109,7 @@ public class PlayerMovement : MonoBehaviour
                 StartDash();
                 break;
             case PlayerState.Charge: 
+                bowSlider.value = 0;
                 chargeTime = 0;
                 chargeLevel = 0;
                 break;
@@ -127,7 +133,9 @@ public class PlayerMovement : MonoBehaviour
             case PlayerState.Dash: 
                 lastDashTime = Time.time;
                 break;
-            case PlayerState.Charge: break;
+            case PlayerState.Charge:
+                bowSlider.value = 0;
+                break;
             case PlayerState.Release: break;
         }
     }
@@ -195,6 +203,7 @@ public class PlayerMovement : MonoBehaviour
     {
         chargeTime += Time.deltaTime;
         chargeLevel = Mathf.Clamp01(chargeTime / maxChargeTime);
+        bowSlider.value = chargeLevel;
 
         Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
         Plane groundPlane = new Plane(Vector3.up, transform.position);

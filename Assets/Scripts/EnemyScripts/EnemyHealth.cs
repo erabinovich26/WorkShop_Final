@@ -22,7 +22,7 @@ public class EnemyHealth : MonoBehaviour
     {
         currentHealth = Mathf.Max(currentHealth - amount, 0); 
         healthSlider.value = currentHealth;
-        Debug.Log("i took " + amount + " damage");
+        //Debug.Log("i took " + amount + " damage");
 
         if(currentHealth <= 0f)
         {

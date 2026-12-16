@@ -7,6 +7,7 @@ TagManager:
   - Pot
   - Enemy
   - Door
+  - Projectile
   layers:
   - Default
   - TransparentFX
@@ -49,6 +50,9 @@ TagManager:
     locked: 0
   - name: pots
     uniqueID: 3562762031
+    locked: 0
+  - name: Bow Slider
+    uniqueID: 1768423215
     locked: 0
   m_RenderingLayers:
   - Default

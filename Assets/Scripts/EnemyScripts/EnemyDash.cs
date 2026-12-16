@@ -13,6 +13,7 @@ public class EnemyDash : MonoBehaviour
 
     [Header("Movement variables-----------------------")]
 
+    public float spawnMoveDelay = 1.5f;
     public float walkSpeed = 4;
 
     [Header("Dash variables---------------------------")]
@@ -32,6 +33,7 @@ public class EnemyDash : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player").transform;
         rb = GetComponent<Rigidbody>();
         navMeshAgent = GetComponent<NavMeshAgent>();
+        spawnMoveDelay = 1.5f; //this overrides whatever is in the editor
         followRadius = 15f;
     }
 
@@ -52,12 +54,12 @@ public class EnemyDash : MonoBehaviour
         bool canDash = timeAlive >= lastDashTime + dashCooldown;
         //Debug.Log(distance);
 
-        if (distance <= 4 && canDash) // dash
+        if (distance <= 4 && canDash && timeAlive >= spawnMoveDelay) // dash
         {
             StartCoroutine(Dash());
         }
 
-        else if (distance <= followRadius) // walk toawrds player
+        else if (distance <= followRadius && timeAlive >= spawnMoveDelay) // walk toawrds player
         {
             transform.LookAt(player.transform);
             navMeshAgent.isStopped = false; 

@@ -1367,7 +1367,7 @@ Transform:
   m_GameObject: {fileID: 675046209}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.38268343, z: -0, w: 0.92387956}
-  m_LocalPosition: {x: 14.63635, y: 0, z: 0.20253944}
+  m_LocalPosition: {x: 14.63635, y: 1.49, z: 0.20253944}
   m_LocalScale: {x: 1, y: 2.903, z: 35.606327}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8207,7 +8207,7 @@ Transform:
   m_GameObject: {fileID: 1956283895}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.92387956, z: -0, w: 0.38268343}
-  m_LocalPosition: {x: -5.49365, y: 0, z: -4.2174597}
+  m_LocalPosition: {x: -5.49365, y: 1.49, z: -4.2174597}
   m_LocalScale: {x: 1, y: 2.903, z: 23.400473}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8908,10 +8908,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Scene Essentials
       objectReference: {fileID: 0}
-    - target: {fileID: 3747178006842761739, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
-      propertyPath: m_NavMeshData
-      value: 
-      objectReference: {fileID: 23800000, guid: 1f0601cc04805454483e584189346930, type: 2}
     - target: {fileID: 4048101711338705156, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -8960,8 +8956,16 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4562447698596561147, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
+    - target: {fileID: 5623305636903329241, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8130796634277780180, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8130796634277780180, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
