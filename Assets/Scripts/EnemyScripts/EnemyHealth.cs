@@ -1,8 +1,11 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class EnemyHealth : MonoBehaviour
 {
+    public GameObject damageNumPrefab;
+
     public float maxHealth;
     public Slider healthSlider;
     private float currentHealth;
@@ -22,6 +25,9 @@ public class EnemyHealth : MonoBehaviour
     {
         currentHealth = Mathf.Max(currentHealth - amount, 0); 
         healthSlider.value = currentHealth;
+        GameObject damageNum = Instantiate(damageNumPrefab, transform.position + (Vector3.up * 2), Quaternion.identity);
+        damageNum.GetComponentInChildren<TextMeshProUGUI>().text = Mathf.RoundToInt(amount).ToString();
+        
         //Debug.Log("i took " + amount + " damage");
 
         if(currentHealth <= 0f)

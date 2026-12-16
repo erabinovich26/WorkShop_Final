@@ -429,6 +429,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59222c978781509448382e4f382eb633, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  damageNumPrefab: {fileID: 3091199891778659608, guid: 0b73cfea92cea3443999dae560f2f87a, type: 3}
   maxHealth: 100
   healthSlider: {fileID: 6361427784490291479}
 --- !u!114 &4826876251832618126
