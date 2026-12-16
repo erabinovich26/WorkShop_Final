@@ -120,7 +120,7 @@ public class EnemyShoot : MonoBehaviour
         navMeshAgent.enabled = false;
         rb.isKinematic = false;
 
-        yield return new WaitForSeconds(.2f);
+        yield return new WaitForSeconds(.1f);
 
         Vector3 spawnPos = transform.position + transform.forward * .8f;
         GameObject projectile = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);

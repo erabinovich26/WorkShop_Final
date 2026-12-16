@@ -22,7 +22,14 @@ public class RoomManager : MonoBehaviour
         enemiesLeft = 0;
         enemyAmount = PlayerStatsHolder.roomDiffuculty + Random.Range(1,2);
         waveAmount = Mathf.Min(PlayerStatsHolder.roomDiffuculty + 1, 3); // basically the number of waves. max of 3
-        SpawnWave();
+        if(PlayerStatsHolder.roomsClearedReal == 0)
+        {
+            RoomComplete();
+        }
+        else
+        {
+            SpawnWave();
+        } 
     }
 
     public void SpawnWave()

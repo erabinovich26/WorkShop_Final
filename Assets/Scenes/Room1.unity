@@ -8908,14 +8908,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Scene Essentials
       objectReference: {fileID: 0}
-    - target: {fileID: 4048101711338705156, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4048101711338705156, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4447551612165539124, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.6817
@@ -8954,18 +8946,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4447551612165539124, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5623305636903329241, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8130796634277780180, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8130796634277780180, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
-      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

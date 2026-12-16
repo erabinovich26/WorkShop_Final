@@ -94,7 +94,16 @@ public class RoomExit : MonoBehaviour
         playerUI.SetActive(false);
         pathScreen.SetActive(true);
 
-        rewardText[PlayerStatsHolder.nextReward].SetActive(true); //shows what reward you got.
+        if(PlayerStatsHolder.nextReward <= rewardText.Length)
+        {
+            rewardText[PlayerStatsHolder.nextReward].SetActive(true); //shows what reward you got. 
+        }
+        /*
+        else // if the next reward is outside of the index. deliberatelly set if i dont want the player to get a reward. 
+        {
+            //move onto the next lines starting at setting the health text
+        }
+        */
 
         healthText.text = "Health: " + PlayerStatsHolder.currentHealth + " / " + PlayerStatsHolder.maxHealth;
         damageMultiText.text = "Damage multiplier: " + PlayerStatsHolder.damageMulti;

@@ -12,5 +12,5 @@ public static class PlayerStatsHolder
     public static float baseDamage = 22;
 
     // reward stats
-    public static int nextReward; // =0
+    public static int nextReward = 10; // =0
 }
