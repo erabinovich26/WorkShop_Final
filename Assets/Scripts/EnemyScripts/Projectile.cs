@@ -36,6 +36,10 @@ public class Projectile : MonoBehaviour
         {
             return;
         }
+        else if (other.CompareTag("Projectile"))
+        {
+            return;
+        }
         else if (other.CompareTag("Pot"))
         {
             BreakPot(other);
