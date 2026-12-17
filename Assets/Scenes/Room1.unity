@@ -8904,6 +8904,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1892674013677603225, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2363107729255825677, guid: b9b907abca2e8444c96641f9c9f4324d, type: 3}
       propertyPath: m_Name
       value: Scene Essentials

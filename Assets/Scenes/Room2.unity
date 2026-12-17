@@ -3864,6 +3864,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6088323206677401257, guid: c809566f445a0e046b81605b0381b76d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7669854165035481934, guid: c809566f445a0e046b81605b0381b76d, type: 3}
       propertyPath: m_Name
       value: Scene Essentials

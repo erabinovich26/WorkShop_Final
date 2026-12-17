@@ -1021,7 +1021,7 @@ GameObject:
   - component: {fileID: 365934918}
   m_Layer: 0
   m_Name: dash
-  m_TagString: Untagged
+  m_TagString: Pot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2687,7 +2687,7 @@ GameObject:
   - component: {fileID: 997555071}
   m_Layer: 0
   m_Name: bow
-  m_TagString: Untagged
+  m_TagString: Pot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5045,6 +5045,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 994006268711500832, guid: ca079f16ad8ee064d8347f4c0f9ce1e1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3090436318176983135, guid: ca079f16ad8ee064d8347f4c0f9ce1e1, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
