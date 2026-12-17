@@ -84,6 +84,7 @@ public class RoomExit : MonoBehaviour
         PlayerStatsHolder.maxDashes = 1;
         PlayerStatsHolder.damageMulti = 1;
         PlayerStatsHolder.nextReward = 0;
+        PlayerStatsHolder.roomsClearedReal = 0;
 
     }
 

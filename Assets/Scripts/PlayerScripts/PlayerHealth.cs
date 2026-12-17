@@ -63,7 +63,7 @@ public class PlayerHealth : MonoBehaviour
     {
         roomExit.ResetPlayerStats();
         Time.timeScale = 1;
-        SceneManager.LoadScene("Room1");
+        SceneManager.LoadScene(0);
     }
     public void TitleScreen()
     {
