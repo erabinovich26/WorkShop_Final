@@ -8,6 +8,7 @@ public class RoomManager : MonoBehaviour
     [Header("Enemies")]
     public GameObject enemy1;
     public GameObject enemy2;
+    public GameObject enemy3;
 
     public GameObject enemySpawnParticles;
 
@@ -19,9 +20,14 @@ public class RoomManager : MonoBehaviour
 
     void Start()
     {
+        //Debug.Log("room Diffuculty: " + PlayerStatsHolder.roomDiffuculty);
+        //Debug.Log("easy Room Counter: " + PlayerStatsHolder.easyRoomCounter); // give me diffuculty variables 
+        //Debug.Log("rooms Cleared Real: " + PlayerStatsHolder.roomsClearedReal);
+
         enemiesLeft = 0;
         enemyAmount = PlayerStatsHolder.roomDiffuculty + Random.Range(1,2);
         waveAmount = Mathf.Min(PlayerStatsHolder.roomDiffuculty + 1, 3); // basically the number of waves. max of 3
+        
         if(PlayerStatsHolder.roomsClearedReal == 0)
         {
             RoomComplete();
@@ -43,7 +49,12 @@ public class RoomManager : MonoBehaviour
 
             while (budget > 0)
             {
-                int type = Random.Range(1, 3);
+                int type = Random.Range(1, 4);
+
+                if (type == 3 && budget < 3)
+                {
+                    type = Random.Range(1, 3);
+                }
 
                 if (type == 2 && budget < 2) 
                 {
@@ -61,6 +72,12 @@ public class RoomManager : MonoBehaviour
                     SpawnEnemy2();
                     budget -= 2;
                 }
+
+                else if (type == 3)
+                {
+                    SpawnEnemy3();
+                    budget -= 2;
+                }
             }
 
             waveAmount -= 1;
@@ -68,7 +85,7 @@ public class RoomManager : MonoBehaviour
     }
     public void RegisterEnemy()
     {
-        Debug.Log("new enemy");
+        //Debug.Log("new enemy");
         enemiesLeft++;
     }
 
@@ -98,7 +115,7 @@ public class RoomManager : MonoBehaviour
         Instantiate(enemy1, pos, Quaternion.identity);
         Instantiate(enemySpawnParticles, pos, Quaternion.Euler(270, 0, 0));
         enemiesLeft++;
-        Debug.Log("Enemy1");
+        //Debug.Log("Enemy1");
     }
     public void SpawnEnemy2()
     {
@@ -106,7 +123,16 @@ public class RoomManager : MonoBehaviour
         Instantiate(enemy2, pos, Quaternion.identity);
         Instantiate(enemySpawnParticles, pos, Quaternion.Euler(270, 0, 0));
         enemiesLeft++;
-        Debug.Log("Enemy2");
+        //Debug.Log("Enemy2");
+    }
+
+    public void SpawnEnemy3()
+    {
+        Vector3 pos = RandomNavMeshPoint(transform.position, spawnRadius);
+        Instantiate(enemy3, pos, Quaternion.identity);
+        Instantiate(enemySpawnParticles, pos, Quaternion.Euler(270, 0, 0));
+        enemiesLeft++;
+        //Debug.Log("Enemy2");
     }
 
     Vector3 RandomNavMeshPoint(Vector3 center, float radius)
@@ -125,7 +151,7 @@ public class RoomManager : MonoBehaviour
 
     void RoomComplete()
     {
-        Debug.Log("room cleared");
+        //Debug.Log("room cleared");
         door.RoomEffectsEnabled();
         door.hasClearedRoom = true;
     }

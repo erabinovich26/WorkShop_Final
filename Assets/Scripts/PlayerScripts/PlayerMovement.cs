@@ -5,7 +5,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
-    enum PlayerState 
+    public enum PlayerState 
     { 
         Move, 
         Dash, 

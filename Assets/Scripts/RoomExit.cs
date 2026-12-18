@@ -56,7 +56,7 @@ public class RoomExit : MonoBehaviour
 
     public void RoomEffectsEnabled()
     {
-        Debug.Log("RoomEffectsEnabled");
+        //Debug.Log("RoomEffectsEnabled");
         playerWinParticles.SetActive(true);
         doorParticles.Play();
     }
@@ -121,6 +121,17 @@ public class RoomExit : MonoBehaviour
     public void EasyPath()  //button to go to the easy room
     {
         //UpdatePlayerStats(PlayerStatsHolder.nextReward);  // add the rewad of that room to the players stats 
+
+        if (PlayerStatsHolder.easyRoomCounter == 0)
+        {
+            PlayerStatsHolder.easyRoomCounter++;
+        }
+        else if (PlayerStatsHolder.easyRoomCounter == 1)
+        {
+            PlayerStatsHolder.roomDiffuculty += 1;
+            PlayerStatsHolder.easyRoomCounter = 0;
+        }
+
         PlayerStatsHolder.nextReward = easyRew;
         PlayerStatsHolder.roomsClearedReal += 1;
         Time.timeScale = 1;

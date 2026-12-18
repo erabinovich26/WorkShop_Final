@@ -3824,6 +3824,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4545366867818219303, guid: c809566f445a0e046b81605b0381b76d, type: 3}
+      propertyPath: enemy3
+      value: 
+      objectReference: {fileID: 8158160481318446376, guid: 11c4dbb9da031cc48b647a2a59999612, type: 3}
     - target: {fileID: 5230556869480516807, guid: c809566f445a0e046b81605b0381b76d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.06056

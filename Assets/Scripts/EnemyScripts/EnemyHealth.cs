@@ -36,7 +36,7 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-    void Die()
+    public void Die()
     {
         roomManager.EnemyDied();
         Destroy(gameObject);

@@ -1,10 +1,12 @@
 using TMPro;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
+    //public PlayerMovement playerMovement;
     public GameObject projectileParticles;
     public RoomExit roomExit;
     public GameObject deathScreen;
@@ -17,6 +19,8 @@ public class PlayerHealth : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Renderer objectRenderer = GetComponent<Renderer>();
+
         currentHealth = PlayerStatsHolder.currentHealth;
         healthBar.maxValue = PlayerStatsHolder.maxHealth;
         healthBar.value = PlayerStatsHolder.currentHealth;
@@ -41,6 +45,13 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
+        /*
+        if(playerMovement.PlayerMovement.PlayerState == playerMovement.PlayerState.Dash)
+        {
+            return;
+        }
+        */
+        StartCoroutine(DamageFlash());
         currentHealth = Mathf.Max(currentHealth - amount, 0);
         healthBar.value = currentHealth;
         healthValue.text = (currentHealth + " / " + PlayerStatsHolder.maxHealth);
@@ -80,5 +91,18 @@ public class PlayerHealth : MonoBehaviour
     public void Resume()
     {
         Time.timeScale = 1;
+    }
+
+    IEnumerator DamageFlash()
+    {
+        Renderer objectRenderer = GetComponent<MeshRenderer>();
+
+        Debug.Log("changing color");
+        objectRenderer.material.color = Color.red;
+
+        yield return new WaitForSeconds(.1f);
+
+        Debug.Log("changing back to white");
+        objectRenderer.material.color = Color.white;
     }
 }
